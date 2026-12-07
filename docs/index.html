@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crypto Tracker — Nhóm 9 · Lớp PM28.12</title>
+  <meta name="description" content="Ứng dụng theo dõi thị trường tiền điện tử Live USD, phân tích định lượng AI 5 chỉ báo và quản lý danh mục đầu tư — Nhóm 9, Lớp PM28.12." />
+  <meta property="og:title" content="Crypto Tracker — Theo dõi thị trường & Phân tích định lượng AI" />
+  <meta property="og:description" content="Tải bản cài đặt Android APK v1.0.0 và xem Video Demo 60s — Sản phẩm của Nhóm 9, Lớp PM28.12." />
+  <meta property="og:image" content="assets/feature-banner.jpg" />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <style>
+    :root {
+      --bg: #0B1220;
+      --surface: #111C2E;
+      --surface-alt: #17243A;
+      --border: #263449;
+      --text: #F5F7FA;
+      --muted: #8996A8;
+      --accent: #1677FF;
+      --accent-hover: #388BFF;
+      --success: #00B386;
+      --warning: #E5A100;
+      --danger: #EA3943;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: radial-gradient(circle at 12% 0%, rgba(22,119,255,0.14), transparent 38%),
+                  radial-gradient(circle at 88% 12%, rgba(0,179,134,0.10), transparent 32%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 18, 32, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+    .brand img {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .brand small {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--text); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform .15s ease, background .15s ease, border-color .15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(22, 119, 255, 0.28);
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--accent); }
+    .btn-success {
+      background: rgba(0, 179, 134, 0.16);
+      color: #34E0B0;
+      border-color: rgba(0, 179, 134, 0.4);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 40px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(22, 119, 255, 0.12);
+      border: 1px solid rgba(22, 119, 255, 0.35);
+      color: #7DB5FF;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(1.9rem, 3.3vw, 2.75rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+    .lead {
+      color: var(--muted);
+      font-size: 1.02rem;
+      margin-bottom: 20px;
+    }
+    .academic-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 22px;
+      font-size: 0.9rem;
+    }
+    .academic-box strong { color: var(--text); }
+    .academic-box span { color: var(--muted); }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .stats-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .stats-strip b { color: var(--text); font-variant-numeric: tabular-nums; }
+
+    /* Video Card */
+    .video-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.38);
+    }
+    .video-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #34E0B0;
+      font-weight: 600;
+    }
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+    }
+    video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 10px;
+      background: #050912;
+      display: block;
+      border: 1px solid var(--border);
+    }
+    .video-caption {
+      margin-top: 10px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* Section */
+    section { padding: 44px 0; }
+    .section-title {
+      font-size: 1.55rem;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+    .section-sub {
+      color: var(--muted);
+      margin-bottom: 24px;
+      font-size: 0.96rem;
+    }
+
+    /* Download & Onboarding */
+    .download-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .step-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .step-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .step-num {
+      min-width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(22,119,255,0.18);
+      color: #7DB5FF;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.88rem;
+    }
+    .step-item p { font-size: 0.9rem; color: var(--muted); margin-top: 2px; }
+    .qr-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .qr-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+    .qr-box img {
+      width: 140px;
+      height: 140px;
+      background: #fff;
+      padding: 8px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+    }
+    .qr-box span {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .meta-table {
+      margin-top: 16px;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      display: grid;
+      gap: 6px;
+      word-break: break-all;
+    }
+    .meta-table code {
+      color: #9EC5FF;
+      background: rgba(22,119,255,0.1);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    /* Features */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    .feature-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      margin-bottom: 12px;
+      background: rgba(22,119,255,0.16);
+      color: #7DB5FF;
+    }
+    .feature-card h3 { font-size: 1rem; margin-bottom: 6px; }
+    .feature-card p { font-size: 0.88rem; color: var(--muted); }
+
+    /* Screenshots */
+    .shot-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 14px;
+    }
+    .shot-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform .15s ease, border-color .15s ease;
+    }
+    .shot-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+    .shot-card img {
+      width: 100%;
+      aspect-ratio: 9 / 19;
+      object-fit: cover;
+      display: block;
+    }
+    .shot-card figcaption {
+      padding: 8px 10px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Feedback */
+    .feedback-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .form-group { margin-bottom: 14px; }
+    label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    textarea { min-height: 92px; resize: vertical; }
+    .notice {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    /* Lightbox */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 9, 18, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 60;
+      padding: 20px;
+    }
+    .modal.open { display: flex; }
+    .modal img {
+      max-height: 88vh;
+      max-width: 92vw;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 42px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      text-align: center;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid, .download-grid, .feedback-grid { grid-template-columns: 1fr; }
+      .feature-grid { grid-template-columns: repeat(2, 1fr); }
+      .shot-grid { grid-template-columns: repeat(3, 1fr); }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 560px) {
+      .feature-grid { grid-template-columns: 1fr; }
+      .shot-grid { grid-template-columns: repeat(2, 1fr); }
+      .qr-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top">
+        <img src="assets/logo.png" alt="Crypto Tracker Logo" />
+        <div>
+          Crypto Tracker
+          <small>Nhóm 9 · Lớp PM28.12</small>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="#demo-video">Video Demo</a>
+        <a href="#tai-app">Tải APK</a>
+        <a href="#tinh-nang">Tính năng</a>
+        <a href="#screenshots">Ảnh thực tế</a>
+        <a href="#feedback">Góp ý</a>
+      </nav>
+      <a class="btn btn-primary" href="https://github.com/ducnguyen080905/Crypto-Tracker-Flutter/releases/download/v1.0.0/crypto-tracker-v1.0.0-release.apk">
+        Tải APK v1.0.0
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="pill">Phiên bản v1.0.0 · Flutter Material 3 · Android APK</div>
+          <h1>Theo dõi thị trường Crypto USD, Phân tích AI & Quản lý Danh mục</h1>
+          <p class="lead">
+            Crypto Tracker kết nối dữ liệu giá thời gian thực từ Crypto.com &amp; CoinGecko, chấm điểm minh bạch 5 chỉ báo kỹ thuật, dự báo kịch bản 24h và mô phỏng giao dịch danh mục đầu tư chuẩn USD.
+          </p>
+          <div class="academic-box">
+            <strong>Đề tài Nhóm 9 · Lớp PM28.12</strong><br />
+            <span>Sinh viên thực hiện:</span> <strong>Nguyễn Anh Đức</strong>, <strong>Vũ Khắc Như</strong> &nbsp;|&nbsp;
+            <span>GVHD:</span> <strong>Hoàng Văn Hậu</strong>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://github.com/ducnguyen080905/Crypto-Tracker-Flutter/releases/download/v1.0.0/crypto-tracker-v1.0.0-release.apk">
+              Tải ngay APK v1.0.0 (51.3 MB)
+            </a>
+            <a class="btn btn-secondary" href="#demo-video">Xem Video Demo 60s</a>
+            <a class="btn btn-secondary" href="https://github.com/ducnguyen080905/Crypto-Tracker-Flutter" target="_blank" rel="noopener">
+              Mã nguồn GitHub
+            </a>
+          </div>
+          <div class="stats-strip">
+            <span>Gói cài đặt: <b>com.nhom9.cryptotracker</b></span>
+            <span>Lượt tải GitHub Release: <b id="dl-count">Đang cập nhật...</b></span>
+          </div>
+        </div>
+
+        <div class="video-card" id="demo-video">
+          <div class="video-head">
+            <span class="live-badge"><span class="live-dot"></span> Video Demo sản phẩm (60 giây · Full HD)</span>
+            <span>Thuyết minh + Phụ đề</span>
+          </div>
+          <video controls playsinline preload="metadata" poster="assets/feature-banner.jpg">
+            <source src="assets/demo-video-60s.mp4" type="video/mp4" />
+            Trình duyệt của bạn không hỗ trợ phát video HTML5.
+          </video>
+          <p class="video-caption">
+            Trình diễn trực tiếp: Thị trường Live USD ($2.11T), Biểu đồ 1H–1Y, Phân tích AI 5 chỉ báo, Thanh toán thử nghiệm Stripe Sandbox &amp; Danh mục đầu tư.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="tai-app">
+      <div class="container download-grid">
+        <div class="card">
+          <h2 class="section-title">Hướng dẫn cài đặt &amp; trải nghiệm (2 phút)</h2>
+          <p class="section-sub">Dành cho thiết bị Android. Nhóm rất mong bạn đăng ký tài khoản trong app để trải nghiệm đầy đủ và gửi góp ý.</p>
+          <div class="step-list">
+            <div class="step-item">
+              <div class="step-num">1</div>
+              <div>
+                <strong>Tải và cài đặt file APK v1.0.0</strong>
+                <p>Nhấn nút <em>Tải ngay APK</em> hoặc quét mã QR bên cạnh. Nếu Android hỏi quyền bảo mật, chọn <em>Cho phép cài đặt từ nguồn này</em>.</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">2</div>
+              <div>
+                <strong>Chọn "Đăng ký" để tạo tài khoản người dùng</strong>
+                <p>Nhập Họ, Tên, Email và Mật khẩu (tối thiểu 6 ký tự). Tài khoản được xác thực qua Firebase Authentication và đồng bộ lên Cloud Firestore.</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">3</div>
+              <div>
+                <strong>Thử tính năng AI 5 chỉ báo, Stripe Sandbox &amp; Gửi góp ý</strong>
+                <p>Khi thử thanh toán mua coin bằng USD ở chế độ Sandbox Demo, có thể dùng thẻ test Visa <code>4242 4242 4242 4242</code> (không thu tiền thật).</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="section-title">Quét mã QR trên điện thoại</h2>
+          <p class="section-sub">Tải thẳng file APK hoặc mở trang giới thiệu này trên thiết bị di động.</p>
+          <div class="qr-grid">
+            <div class="qr-box">
+              <img src="assets/qr-apk.svg" alt="QR Tải APK v1.0.0" />
+              <strong>Quét tải APK</strong>
+              <span>GitHub Releases v1.0.0</span>
+            </div>
+            <div class="qr-box">
+              <img src="assets/qr-site.svg" alt="QR Mở trang web" />
+              <strong>Quét mở Landing Page</strong>
+              <span>Chia sẻ cho bạn bè</span>
+            </div>
+          </div>
+          <div class="meta-table">
+            <div><strong>Phiên bản:</strong> <code>1.0.0 (Build 1)</code></div>
+            <div><strong>Package ID:</strong> <code>com.nhom9.cryptotracker</code></div>
+            <div><strong>SHA-256:</strong> <code>A7E777BE5621905BA84DB657805FDF9706DD3EA3CF9D52309A52D7A0B0612B40</code></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tinh-nang">
+      <div class="container">
+        <h2 class="section-title">4 Trụ cột tính năng nổi bật</h2>
+        <p class="section-sub">Phát triển bằng Flutter Material 3 kết hợp dữ liệu thời gian thực và mô hình định lượng minh bạch.</p>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <div class="feature-icon">USD</div>
+            <h3>Thị trường Live USD</h3>
+            <p>Đồng bộ Top 100 coin từ Crypto.com Exchange API v1 &amp; CoinGecko API v3, hỗ trợ bộ lọc Tăng/Giảm mạnh, Watchlist và Tin tức RSS.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">6T</div>
+            <h3>Biểu đồ 6 khung</h3>
+            <p>Theo dõi diễn biến giá mượt mà theo khung 1H, 24H, 7D, 1M, 3M, 1Y kèm giá Cao/Thấp 24h, vốn hóa, ATH &amp; ATL.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">AI</div>
+            <h3>Phân tích 5 chỉ báo</h3>
+            <p>Chấm điểm Động lượng 24h, Xu hướng 7 ngày, RSI(14) Wilder, Vị trí biên độ 24h, Thanh khoản &amp; dự báo vùng giá 24h.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">$</div>
+            <h3>Portfolio &amp; Stripe</h3>
+            <p>Quản lý giao dịch Mua/Bán USD, tự động tính giá vốn WAC, PnL, biểu đồ phân bổ tài sản và thử nghiệm Stripe Sandbox.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="screenshots">
+      <div class="container">
+        <h2 class="section-title">Ảnh chụp thực tế từ ứng dụng</h2>
+        <p class="section-sub">Nhấn vào từng ảnh để xem kích thước đầy đủ.</p>
+        <div class="shot-grid">
+          <figure class="shot-card" onclick="openModal('assets/screenshots/real_01_market.jpg')">
+            <img src="assets/screenshots/real_01_market.jpg" alt="Thị trường Live USD" loading="lazy" />
+            <figcaption>Thị trường Live USD</figcaption>
+          </figure>
+          <figure class="shot-card" onclick="openModal('assets/screenshots/real_02_chart.jpg')">
+            <img src="assets/screenshots/real_02_chart.jpg" alt="Biểu đồ đa khung" loading="lazy" />
+            <figcaption>Biểu đồ đa khung</figcaption>
+          </figure>
+          <figure class="shot-card" onclick="openModal('assets/screenshots/real_03_signal_basis.jpg')">
+            <img src="assets/screenshots/real_03_signal_basis.jpg" alt="Phân tích 5 chỉ báo" loading="lazy" />
+            <figcaption>5 chỉ báo kỹ thuật</figcaption>
+          </figure>
+          <figure class="shot-card" onclick="openModal('assets/screenshots/real_04_ai_forecast.jpg')">
+            <img src="assets/screenshots/real_04_ai_forecast.jpg" alt="Dự báo AI 24h" loading="lazy" />
+            <figcaption>Dự báo AI 24h</figcaption>
+          </figure>
+          <figure class="shot-card" onclick="openModal('assets/screenshots/real_05_stripe_checkout.jpg')">
+            <img src="assets/screenshots/real_05_stripe_checkout.jpg" alt="Stripe Sandbox Checkout" loading="lazy" />
+            <figcaption>Stripe Sandbox</figcaption>
+          </figure>
+          <figure class="shot-card" onclick="openModal('assets/screenshots/real_06_stripe_success.jpg')">
+            <img src="assets/screenshots/real_06_stripe_success.jpg" alt="Giao dịch thành công" loading="lazy" />
+            <figcaption>Xác nhận giao dịch</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="feedback">
+      <div class="container feedback-grid">
+        <div class="card">
+          <h2 class="section-title">Gửi ý kiến phản hồi cho Nhóm 9</h2>
+          <p class="section-sub">Mọi đánh giá và góp ý của bạn giúp nhóm hoàn thiện sản phẩm tốt hơn.</p>
+          <form id="fb-form" onsubmit="submitToGitHub(event)">
+            <div class="form-group">
+              <label for="fb-name">Tên hoặc Email đã đăng ký trong app</label>
+              <input id="fb-name" type="text" placeholder="Ví dụ: Nguyễn Văn A (a@gmail.com)" required />
+            </div>
+            <div class="form-group">
+              <label for="fb-rating">Mức độ hài lòng (1 – 5 sao)</label>
+              <select id="fb-rating">
+                <option value="5/5 sao - Rất hài lòng">5/5 sao - Rất hài lòng</option>
+                <option value="4/5 sao - Hài lòng">4/5 sao - Hài lòng</option>
+                <option value="3/5 sao - Bình thường">3/5 sao - Bình thường</option>
+                <option value="2/5 sao - Cần cải thiện">2/5 sao - Cần cải thiện</option>
+                <option value="1/5 sao - Gặp nhiều lỗi">1/5 sao - Gặp nhiều lỗi</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="fb-feature">Tính năng ấn tượng nhất</label>
+              <select id="fb-feature">
+                <option value="Phân tích định lượng 5 chỉ báo & AI Insight">Phân tích định lượng 5 chỉ báo &amp; AI Insight</option>
+                <option value="Thị trường Live USD & Bộ lọc thông minh">Thị trường Live USD &amp; Bộ lọc thông minh</option>
+                <option value="Biểu đồ kỹ thuật đa khung thời gian (1H - 1Y)">Biểu đồ kỹ thuật đa khung thời gian (1H - 1Y)</option>
+                <option value="Quản lý danh mục & Stripe Sandbox">Quản lý danh mục &amp; Stripe Sandbox</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="fb-comment">Nhận xét / Đề xuất cải thiện</label>
+              <textarea id="fb-comment" placeholder="Chia sẻ cảm nhận về giao diện, tốc độ tải dữ liệu, lỗi gặp phải (nếu có)..." required></textarea>
+            </div>
+            <div class="cta-row">
+              <button class="btn btn-primary" type="submit">Gửi phản hồi qua GitHub Issues</button>
+              <button class="btn btn-success" type="button" onclick="copyFeedback()">Sao chép để gửi Zalo</button>
+            </div>
+            <p class="notice" id="fb-status"></p>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2 class="section-title">Kênh lưu trữ &amp; theo dõi công khai</h2>
+          <p class="section-sub">Toàn bộ mã nguồn, bản phát hành và ý kiến đóng góp được quản lý minh bạch trên GitHub.</p>
+          <div class="step-list">
+            <a class="step-item" href="https://github.com/ducnguyen080905/Crypto-Tracker-Flutter" target="_blank" rel="noopener">
+              <div class="step-num">1</div>
+              <div>
+                <strong>Kho mã nguồn GitHub</strong>
+                <p>Xem kiến trúc Flutter, dịch vụ Crypto.com/CoinGecko, bộ tính toán định lượng &amp; hướng dẫn build.</p>
+              </div>
+            </a>
+            <a class="step-item" href="https://github.com/ducnguyen080905/Crypto-Tracker-Flutter/releases/tag/v1.0.0" target="_blank" rel="noopener">
+              <div class="step-num">2</div>
+              <div>
+                <strong>Kho bản phát hành (Releases v1.0.0)</strong>
+                <p>Tải file APK chính thức đã ký phát hành và kiểm tra thống kê lượt tải thực tế.</p>
+              </div>
+            </a>
+            <a class="step-item" href="https://github.com/ducnguyen080905/Crypto-Tracker-Flutter/issues" target="_blank" rel="noopener">
+              <div class="step-num">3</div>
+              <div>
+                <strong>Danh sách phản hồi cộng đồng (Issues)</strong>
+                <p>Theo dõi các ý kiến đóng góp, báo cáo lỗi và đề xuất tính năng từ người dùng.</p>
+              </div>
+            </a>
+          </div>
+          <p class="notice">
+            Lưu ý: Các phân tích định lượng trong app chỉ mang tính chất tham khảo kỹ thuật, không phải lời khuyên đầu tư tài chính. Tính năng thanh toán Stripe chạy ở chế độ Sandbox Demo.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Crypto Tracker · Nhóm 9 (Nguyễn Anh Đức, Vũ Khắc Như) · Lớp PM28.12 · GVHD: Hoàng Văn Hậu
+    </div>
+  </footer>
+
+  <div class="modal" id="img-modal" onclick="this.classList.remove('open')">
+    <img id="modal-img" src="" alt="Preview" />
+  </div>
+
+  <script>
+    function openModal(src) {
+      document.getElementById('modal-img').src = src;
+      document.getElementById('img-modal').classList.add('open');
+    }
+
+    function buildFeedbackText() {
+      const name = document.getElementById('fb-name').value.trim();
+      const rating = document.getElementById('fb-rating').value;
+      const feature = document.getElementById('fb-feature').value;
+      const comment = document.getElementById('fb-comment').value.trim();
+      return {
+        name,
+        rating,
+        feature,
+        comment,
+        body: `**Người dùng:** ${name}\n**Đánh giá:** ${rating}\n**Tính năng ấn tượng:** ${feature}\n\n**Ý kiến góp ý:**\n${comment}`
+      };
+    }
+
+    function submitToGitHub(e) {
+      e.preventDefault();
+      const fb = buildFeedbackText();
+      const title = encodeURIComponent(`[Feedback] ${fb.rating} - ${fb.name}`);
+      const body = encodeURIComponent(fb.body);
+      const url = `https://github.com/ducnguyen080905/Crypto-Tracker-Flutter/issues/new?title=${title}&body=${body}`;
+      window.open(url, '_blank', 'noopener');
+      document.getElementById('fb-status').textContent = 'Đã mở trang tạo phản hồi trên GitHub Issues.';
+    }
+
+    async function copyFeedback() {
+      const fb = buildFeedbackText();
+      if (!fb.name || !fb.comment) {
+        document.getElementById('fb-status').textContent = 'Vui lòng nhập tên/email và nội dung nhận xét trước khi sao chép.';
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(fb.body);
+        document.getElementById('fb-status').textContent = 'Đã sao chép nội dung góp ý! Bạn có thể dán trực tiếp vào Zalo.';
+      } catch (_) {
+        document.getElementById('fb-status').textContent = 'Không thể tự động sao chép, vui lòng copy thủ công hoặc gửi qua GitHub Issues.';
+      }
+    }
+
+    fetch('https://api.github.com/repos/ducnguyen080905/Crypto-Tracker-Flutter/releases/tags/v1.0.0')
+      .then(r => r.ok ? r.json() : null)
+      .then(data => {
+        const el = document.getElementById('dl-count');
+        if (!data || !Array.isArray(data.assets)) {
+          el.textContent = 'Xem trên GitHub Releases';
+          return;
+        }
+        const total = data.assets.reduce((sum, a) => sum + (a.download_count || 0), 0);
+        el.textContent = `${total} lượt tải`;
+      })
+      .catch(() => {
+        document.getElementById('dl-count').textContent = 'Xem trên GitHub Releases';
+      });
+  </script>
+</body>
+</html>
